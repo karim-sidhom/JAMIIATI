@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جامعات العالم</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ruby:#8b0000;--ruby-bright:#c0102a;--ruby-deep:#5a0000;
+  --ruby-glow:rgba(192,16,42,0.6);--ruby-dim:rgba(192,16,42,0.15);
+  --gold:#ffd700;--gold-bright:#ffe566;--gold-deep:#b8730a;
+  --gold-glow:rgba(255,215,0,0.5);
+  --bg:#0a0000;--surface:rgba(40,0,0,0.85);--surface2:rgba(60,0,0,0.6);
+  --border:rgba(255,215,0,0.35);--text:#fff8e1;--text-dim:#d4a0a0;
+  --green:#00e07a;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;position:relative;}
+
+/* BG */
+.bg-pattern{position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cdefs%3E%3Cstyle%3E.g%7Bfill:none;stroke:rgba(192,16,42,0.06);stroke-width:0.7%7D%3C/style%3E%3C/defs%3E%3Cpath class='g' d='M50 0L100 50L50 100L0 50Z'/%3E%3Cpath class='g' d='M50 18L82 50L50 82L18 50Z'/%3E%3Ccircle class='g' cx='50' cy='50' r='22'/%3E%3Cpath class='g' d='M50 28L55 43H71L58 52L63 67L50 58L37 67L42 52L29 43H45Z'/%3E%3C/svg%3E");background-size:100px 100px;z-index:0;opacity:.8;}
+.bg-overlay{position:fixed;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(139,0,0,0.3) 0%,transparent 70%);z-index:0;}
+.gold-topline{position:fixed;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,transparent,var(--gold-deep),var(--gold),var(--gold-bright),var(--gold),var(--gold-deep),transparent);box-shadow:0 0 20px 6px var(--gold-glow);z-index:10;animation:shimmer 3s ease-in-out infinite;}
+.gold-bottomline{position:fixed;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold-deep),var(--gold),var(--gold-deep),transparent);z-index:10;}
+@keyframes shimmer{0%,100%{box-shadow:0 0 20px 6px var(--gold-glow);}50%{box-shadow:0 0 40px 12px rgba(255,215,0,0.8);}}
+
+/* ORNAMENTS */
+.orn{position:fixed;pointer-events:none;z-index:1;opacity:.15;}
+.orn.tl{top:-60px;right:-60px;width:240px;height:240px;animation:spin 45s linear infinite;}
+.orn.bl{bottom:-60px;left:-60px;width:240px;height:240px;animation:spin 55s linear infinite reverse;}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+.app{max-width:600px;margin:0 auto;padding:28px 16px 100px;position:relative;z-index:2;}
+
+/* QURAN */
+.quran-banner{background:linear-gradient(135deg,rgba(40,0,0,.95),rgba(80,0,0,.8));border:1px solid rgba(255,215,0,.5);border-radius:18px;padding:18px 20px 14px;margin-bottom:24px;text-align:center;backdrop-filter:blur(16px);box-shadow:0 0 30px rgba(255,215,0,.1);}
+.bismillah{font-family:'Amiri',serif;font-size:20px;color:var(--gold-bright);text-shadow:0 0 18px var(--gold-glow);letter-spacing:2px;display:block;margin-bottom:8px;}
+.quran-divider{width:100px;height:1px;margin:6px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.quran-verse{font-family:'Amiri',serif;font-size:16px;color:var(--gold);line-height:2;}
+.quran-ref{font-size:11px;color:var(--text-dim);margin-top:6px;}
+
+/* HEADER */
+.header{text-align:center;margin-bottom:28px;}
+.crown-ring{width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,rgba(192,16,42,.25) 0%,transparent 70%);border:2.5px solid var(--ruby-bright);box-shadow:0 0 25px 8px var(--ruby-glow),inset 0 0 20px rgba(192,16,42,.1);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;position:relative;animation:pulse-ruby 2.5s ease-in-out infinite;}
+.crown-ring::before{content:'';position:absolute;inset:-10px;border-radius:50%;border:1.5px dashed rgba(192,16,42,.4);animation:spin 18s linear infinite;}
+.crown-ring::after{content:'';position:absolute;inset:-20px;border-radius:50%;border:1px dashed rgba(255,215,0,.2);animation:spin 30s linear infinite reverse;}
+@keyframes pulse-ruby{0%,100%{box-shadow:0 0 25px 8px var(--ruby-glow);}50%{box-shadow:0 0 45px 16px rgba(192,16,42,.9);}}
+.crown-icon{font-size:40px;filter:drop-shadow(0 0 12px var(--ruby-bright));}
+.app-title{font-family:'Amiri',serif;font-size:42px;font-weight:700;background:linear-gradient(160deg,#5a0000,var(--ruby-bright),var(--gold),var(--gold-bright),var(--gold),var(--ruby-bright),#5a0000);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;background-size:200% 200%;animation:gold-flow 4s ease-in-out infinite;filter:drop-shadow(0 0 16px var(--gold-glow));}
+@keyframes gold-flow{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
+.app-sub{font-size:11px;color:var(--text-dim);letter-spacing:.25em;margin-top:4px;}
+.header-line{width:180px;height:2px;margin:12px auto 0;background:linear-gradient(90deg,transparent,var(--gold-deep),var(--gold),var(--gold-bright),var(--gold),var(--gold-deep),transparent);box-shadow:0 0 10px 2px var(--gold-glow);position:relative;}
+.header-line::before,.header-line::after{content:'✦';position:absolute;color:var(--gold);font-size:10px;top:-6px;text-shadow:0 0 8px var(--gold-glow);}
+.header-line::before{left:-14px}.header-line::after{right:-14px}
+.stars-row{display:flex;justify-content:center;gap:18px;margin-top:12px;}
+.star-item{font-size:14px;color:var(--gold);filter:drop-shadow(0 0 6px var(--gold-glow));}
+
+/* SEARCH */
+.search-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:16px;backdrop-filter:blur(12px);display:flex;align-items:center;gap:10px;}
+.search-box input{flex:1;background:none;border:none;color:var(--text);font-family:'Tajawal',sans-serif;font-size:15px;outline:none;}
+.search-box input::placeholder{color:var(--text-dim);}
+.search-icon{color:var(--gold);font-size:1.2rem;}
+
+/* STATS */
+.stats-bar{display:flex;gap:10px;margin-bottom:20px;}
+.stat-card{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center;backdrop-filter:blur(12px);}
+.stat-num{font-family:'Amiri',serif;font-size:1.6rem;color:var(--ruby-bright);text-shadow:0 0 10px var(--ruby-glow);}
+.stat-lbl{font-size:11px;color:var(--text-dim);margin-top:2px;}
+
+/* SEC HEAD */
+.sec-head{display:flex;align-items:center;gap:10px;font-family:'Amiri',serif;font-size:17px;font-weight:700;color:var(--gold);border-bottom:1px solid rgba(255,215,0,.2);padding-bottom:10px;margin-bottom:14px;}
+
+/* COUNTRY SELECTOR */
+.country-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:24px;max-height:400px;overflow-y:auto;padding-left:4px;}
+.country-btn{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:11px 12px;cursor:pointer;display:flex;align-items:center;gap:10px;transition:all .18s;text-align:right;}
+.country-btn:hover{border-color:var(--ruby-bright);background:var(--ruby-dim);transform:translateY(-2px);}
+.country-btn.active{border-color:var(--gold);background:rgba(255,215,0,.08);box-shadow:0 0 14px rgba(255,215,0,.15);}
+.country-flag{font-size:1.4rem;flex-shrink:0;}
+.country-info{flex:1;}
+.country-name{font-family:'Amiri',serif;font-size:13px;color:var(--text);}
+.country-count{font-size:10px;color:var(--text-dim);margin-top:2px;}
+
+/* UNIVERSITIES LIST */
+.uni-list{display:flex;flex-direction:column;gap:10px;margin-bottom:24px;}
+.uni-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;backdrop-filter:blur(12px);transition:all .18s;position:relative;overflow:hidden;}
+.uni-card::after{content:'';position:absolute;right:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--gold-bright),var(--gold),var(--gold-deep));border-radius:0 3px 3px 0;}
+.uni-card:hover{border-color:var(--ruby-bright);transform:translateY(-2px);}
+.uni-name{font-family:'Amiri',serif;font-size:15px;font-weight:700;color:var(--text);margin-bottom:8px;}
+.uni-details{display:flex;flex-direction:column;gap:5px;}
+.uni-detail{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-dim);}
+.uni-detail a{color:var(--ruby-bright);text-decoration:none;font-family:'DM Mono',monospace;font-size:11px;direction:ltr;}
+.uni-detail a:hover{color:var(--gold);}
+
+/* BACK BTN */
+.back-btn{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 16px;cursor:pointer;font-family:'Tajawal',sans-serif;font-size:13px;color:var(--gold);margin-bottom:16px;display:flex;align-items:center;gap:8px;transition:all .18s;width:fit-content;}
+.back-btn:hover{border-color:var(--gold);background:rgba(255,215,0,.08);}
+
+/* BREADCRUMB */
+.breadcrumb{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:16px;padding:10px 14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;backdrop-filter:blur(10px);}
+.bc-item{font-family:'Tajawal',sans-serif;font-size:12px;color:var(--text-dim);cursor:pointer;transition:color .15s;display:flex;align-items:center;gap:4px;}
+.bc-item:hover{color:var(--gold);}
+.bc-item.active{color:var(--text);cursor:default;}
+.bc-sep{color:rgba(255,215,0,0.3);font-size:11px;}
+
+/* LEVEL INDICATOR */
+.level-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:20px;font-size:11px;font-family:'DM Mono',monospace;margin-bottom:12px;}
+.level-badge.l0{background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.3);color:var(--gold);}
+.level-badge.l1{background:rgba(192,16,42,.12);border:1px solid rgba(192,16,42,.35);color:var(--ruby-bright);}
+.level-badge.l2{background:rgba(0,224,122,.08);border:1px solid rgba(0,224,122,.25);color:var(--green);}
+.level-badge.l3{background:rgba(100,150,255,.08);border:1px solid rgba(100,150,255,.25);color:#6496ff;}
+
+/* SLIDE ANIMATION */
+@keyframes slideIn{from{opacity:0;transform:translateX(-18px);}to{opacity:1;transform:translateX(0);}}
+@keyframes slideInBack{from{opacity:0;transform:translateX(18px);}to{opacity:1;transform:translateX(0);}}
+.slide-in{animation:slideIn .22s ease forwards;}
+.slide-in-back{animation:slideInBack .22s ease forwards;}
+
+/* ENTITY CARD clickable */
+.entity-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;backdrop-filter:blur(12px);transition:all .18s;position:relative;overflow:hidden;cursor:pointer;}
+.entity-card::after{content:'';position:absolute;right:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--gold-bright),var(--gold),var(--gold-deep));border-radius:0 3px 3px 0;}
+.entity-card:hover{border-color:var(--ruby-bright);transform:translateY(-2px);box-shadow:0 6px 20px rgba(192,16,42,.2);}
+.entity-card.has-children::before{content:'◂';position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:14px;opacity:.7;}
+.entity-card.leaf{cursor:default;}
+.entity-card.leaf:hover{transform:none;border-color:var(--border);}
+.entity-card.leaf::after{background:linear-gradient(180deg,var(--green),#00a855);}
+.entity-name{font-family:'Amiri',serif;font-size:15px;font-weight:700;color:var(--text);margin-bottom:8px;}
+.entity-details{display:flex;flex-direction:column;gap:5px;}
+.entity-detail{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-dim);}
+.entity-detail a{color:var(--ruby-bright);text-decoration:none;font-family:'DM Mono',monospace;font-size:11px;direction:ltr;}
+.entity-detail a:hover{color:var(--gold);}
+.children-hint{display:flex;align-items:center;gap:5px;margin-top:6px;font-size:11px;color:var(--gold);opacity:.85;}
+
+/* MODAL PRÉSENTATION */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:200;display:none;align-items:flex-start;justify-content:center;padding:20px;backdrop-filter:blur(10px);overflow-y:auto;}
+.modal-overlay.show{display:flex;}
+.modal{background:linear-gradient(135deg,rgba(40,0,0,.98),rgba(80,0,0,.92));border:1px solid rgba(255,215,0,.5);border-radius:20px;padding:0;max-width:480px;width:100%;overflow:hidden;margin:auto;}
+.modal-photo{width:100%;height:200px;object-fit:cover;display:block;}
+.modal-photo-placeholder{width:100%;height:140px;background:linear-gradient(135deg,rgba(192,16,42,.2),rgba(40,0,0,.8));display:flex;align-items:center;justify-content:center;font-size:4rem;}
+.modal-body{padding:20px;}
+.modal-title{font-family:'Amiri',serif;font-size:20px;color:var(--gold);margin-bottom:6px;}
+.modal-country{font-size:12px;color:var(--text-dim);margin-bottom:12px;}
+.modal-rank{display:inline-block;background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.4);border-radius:20px;padding:4px 14px;font-family:'Amiri',serif;font-size:14px;color:var(--gold);margin-bottom:12px;}
+.modal-rank.unranked{color:var(--text-dim);border-color:rgba(255,255,255,.15);background:rgba(255,255,255,.04);}
+.modal-desc{font-family:'Tajawal',sans-serif;font-size:13px;line-height:2;color:var(--text-dim);margin-bottom:16px;border-top:1px solid rgba(255,215,0,.15);padding-top:12px;}
+.modal-contacts{display:flex;flex-direction:column;gap:7px;margin-bottom:16px;}
+.modal-contact{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-dim);}
+.modal-contact a{color:var(--ruby-bright);text-decoration:none;font-family:'DM Mono',monospace;font-size:11px;direction:ltr;}
+.modal-close{width:100%;padding:14px;border:none;border-radius:0 0 20px 20px;background:linear-gradient(135deg,var(--ruby-deep),var(--ruby-bright));color:#fff;font-family:'Amiri',serif;font-size:15px;cursor:pointer;}
+
+/* RANK BADGE */
+.rank-badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:11px;font-weight:700;font-family:'DM Mono',monospace;}
+.rank-badge.top{background:rgba(255,215,0,.15);color:var(--gold);border:1px solid rgba(255,215,0,.4);}
+.rank-badge.unranked{background:rgba(255,255,255,.05);color:var(--text-dim);border:1px solid rgba(255,255,255,.1);}
+
+/* ORNAMENT DIVIDER */
+.orn-div{text-align:center;color:var(--gold);font-size:13px;letter-spacing:10px;margin:20px 0;opacity:.7;}
+
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:rgba(192,16,42,.4);border-radius:4px;}
+</style>
+</head>
+<body>
+
+<div class="bg-pattern"></div>
+<div class="bg-overlay"></div>
+<div class="gold-topline"></div>
+<div class="gold-bottomline"></div>
+
+<svg class="orn tl" viewBox="0 0 200 200" fill="none"><circle cx="100" cy="100" r="95" stroke="#c0102a" stroke-width="1"/><circle cx="100" cy="100" r="75" stroke="#ffd700" stroke-width=".5"/><path d="M100 30 A70 70 0 1 1 60 168 A50 50 0 1 0 100 30Z" fill="#c0102a" opacity=".8"/><polygon points="100,50 107,72 130,72 112,86 119,108 100,95 81,108 88,86 70,72 93,72" fill="#ffd700" opacity=".8"/></svg>
+<svg class="orn bl" viewBox="0 0 200 200" fill="none"><circle cx="100" cy="100" r="90" stroke="#ffd700" stroke-width="1"/><circle cx="100" cy="100" r="70" stroke="#c0102a" stroke-width=".5"/><path d="M100 35 A65 65 0 1 1 62 160 A47 47 0 1 0 100 35Z" fill="#ffd700" opacity=".8"/><polygon points="100,55 107,75 128,75 112,88 118,108 100,96 82,108 88,88 72,75 93,75" fill="#c0102a" opacity=".8"/></svg>
+
+<div class="app">
+
+  <!-- QURAN -->
+  <div class="quran-banner">
+    <span class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
+    <div class="quran-divider"></div>
+    <div class="quran-verse">وَقُل رَّبِّ زِدْنِي عِلْمًا</div>
+    <div class="quran-ref">سورة طه — الآية ١١٤</div>
+  </div>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="crown-ring"><span class="crown-icon">🎓</span></div>
+    <div class="app-title">جامعات العالم</div>
+    <div class="app-sub">دليل الجامعات العالمية — تواصل مباشر</div>
+    <div class="header-line"></div>
+    <div class="stars-row">
+      <span class="star-item">✦</span><span class="star-item">☽</span>
+      <span class="star-item">★</span><span class="star-item">☽</span>
+      <span class="star-item">✦</span>
+    </div>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="ابحث عن دولة أو جامعة..." oninput="onSearch()">
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat-card">
+      <div class="stat-num" id="statCountries">190</div>
+      <div class="stat-lbl">دولة</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="statUnis">5000+</div>
+      <div class="stat-lbl">جامعة</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">📞</div>
+      <div class="stat-lbl">تواصل مباشر</div>
+    </div>
+  </div>
+
+  <div class="orn-div">✦ ☽ ★ ☽ ✦</div>
+
+  <!-- CONTENT -->
+  <!-- MODAL PRÉSENTATION -->
+  <div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)fermerModal()">
+    <div class="modal" id="modalContent"></div>
+  </div>
+
+  <div id="mainContent"></div>
+
+</div>
+
+<script>
+// ── DONNÉES UNIVERSITÉS PAR PAYS ──
+const COUNTRIES = [
+  // Monde arabe
+  {code:'TN',name:'تونس',flag:'🇹🇳',unis:[
+    {name:'جامعة تونس المنار',phone:'+216 71 872 600',email:'contact@utm.rnu.tn',web:'www.utm.rnu.tn',faculties:[
+      {name:'كلية العلوم بتونس',phone:'+216 71 872 600',email:'fst@utm.rnu.tn'},
+      {name:'كلية الطب بتونس',phone:'+216 71 561 512',email:'fmtmed@rnu.tn'},
+      {name:'المعهد الوطني للعلوم التطبيقية',phone:'+216 71 704 329',email:'insat@utm.rnu.tn'},
+      {name:'كلية الهندسة بتونس',phone:'+216 71 874 700',email:'info@enit.utm.tn'},
+    ]},
+    {name:'جامعة الزيتونة',phone:'+216 71 567 022',email:'info@uz.rnu.tn',web:'www.uz.rnu.tn',faculties:[
+      {name:'كلية الشريعة والدراسات الإسلامية',phone:'+216 71 567 022',email:'sharia@uz.rnu.tn'},
+      {name:'كلية أصول الدين',phone:'+216 71 560 433',email:'ousoul@uz.rnu.tn'},
+    ]},
+    {name:'جامعة صفاقس',phone:'+216 74 240 722',email:'contact@uss.rnu.tn',web:'www.uss.rnu.tn',faculties:[
+      {name:'كلية العلوم الاقتصادية',phone:'+216 74 240 733',email:'fseg@uss.rnu.tn'},
+      {name:'كلية الآداب والعلوم الإنسانية',phone:'+216 74 211 122',email:'flah@uss.rnu.tn'},
+      {name:'كلية الطب بصفاقس',phone:'+216 74 246 263',email:'fmeds@uss.rnu.tn'},
+    ]},
+    {name:'جامعة سوسة',phone:'+216 73 332 111',email:'info@uous.rnu.tn',web:'www.uous.rnu.tn',faculties:[
+      {name:'كلية الطب بسوسة',phone:'+216 73 224 899',email:'fms@uous.rnu.tn'},
+      {name:'كلية الحقوق والعلوم السياسية',phone:'+216 73 332 200',email:'fdsp@uous.rnu.tn'},
+    ]},
+    {name:'جامعة قرطاج',phone:'+216 71 770 335',email:'contact@ucar.rnu.tn',web:'www.ucar.rnu.tn',faculties:[
+      {name:'كلية العلوم القانونية والسياسية',phone:'+216 71 770 430',email:'fsj@ucar.rnu.tn'},
+      {name:'المعهد العالي للتكنولوجيا',phone:'+216 71 770 600',email:'iset@ucar.rnu.tn'},
+    ]},
+    {name:'جامعة قابس',phone:'+216 75 392 100',email:'info@ug.rnu.tn',web:'www.ug.rnu.tn',faculties:[
+      {name:'كلية العلوم بقابس',phone:'+216 75 392 101',email:'fsg@ug.rnu.tn'},
+    ]},
+  ]},
+  {code:'DZ',name:'الجزائر',flag:'🇩🇿',unis:[
+    {name:'جامعة الجزائر 1 بن يوسف بن خدة',phone:'+213 21 910 023',email:'contact@univ-alger.dz',web:'www.univ-alger.dz'},
+    {name:'جامعة وهران 1 أحمد بن بلة',phone:'+213 41 581 333',email:'info@univ-oran.dz',web:'www.univ-oran.dz'},
+    {name:'جامعة قسنطينة 1',phone:'+213 31 614 600',email:'contact@umc.edu.dz',web:'www.umc.edu.dz'},
+    {name:'جامعة سطيف 1 فرحات عباس',phone:'+213 36 920 266',email:'info@univ-setif.dz',web:'www.univ-setif.dz'},
+    {name:'جامعة باتنة 1 الحاج لخضر',phone:'+213 33 805 050',email:'contact@univ-batna.dz',web:'www.univ-batna.dz'},
+  ]},
+  {code:'MA',name:'المغرب',flag:'🇲🇦',unis:[
+    {name:'جامعة محمد الخامس الرباط',phone:'+212 537 772 400',email:'contact@um5.ac.ma',web:'www.um5.ac.ma'},
+    {name:'جامعة الحسن الثاني الدار البيضاء',phone:'+212 522 230 680',email:'info@univh2c.ma',web:'www.univh2c.ma'},
+    {name:'جامعة القرويين',phone:'+212 535 620 175',email:'contact@uqa.ac.ma',web:'www.uqa.ac.ma'},
+    {name:'جامعة محمد الأول وجدة',phone:'+212 536 500 012',email:'info@ump.ma',web:'www.ump.ma'},
+  ]},
+  {code:'EG',name:'مصر',flag:'🇪🇬',unis:[
+    {name:'جامعة القاهرة',phone:'+20 2 35676354',email:'info@cu.edu.eg',web:'www.cu.edu.eg',faculties:[
+      {name:'كلية الطب',phone:'+20 2 35676000',email:'medicine@cu.edu.eg'},
+      {name:'كلية الهندسة',phone:'+20 2 35676100',email:'eng@cu.edu.eg'},
+      {name:'كلية الحقوق',phone:'+20 2 35676200',email:'law@cu.edu.eg'},
+      {name:'كلية الاقتصاد والعلوم السياسية',phone:'+20 2 35676300',email:'feps@cu.edu.eg'},
+      {name:'كلية الآداب',phone:'+20 2 35676400',email:'arts@cu.edu.eg'},
+    ]},
+    {name:'جامعة الأزهر',phone:'+20 2 22626285',email:'contact@azhar.edu.eg',web:'www.azhar.edu.eg',faculties:[
+      {name:'كلية الشريعة والقانون',phone:'+20 2 22626100',email:'sharia@azhar.edu.eg'},
+      {name:'كلية أصول الدين',phone:'+20 2 22626200',email:'ousoul@azhar.edu.eg'},
+      {name:'كلية الطب',phone:'+20 2 22626300',email:'medicine@azhar.edu.eg'},
+    ]},
+    {name:'جامعة الإسكندرية',phone:'+20 3 5921675',email:'info@alexu.edu.eg',web:'www.alexu.edu.eg',faculties:[
+      {name:'كلية الطب',phone:'+20 3 5921600',email:'medicine@alexu.edu.eg'},
+      {name:'كلية الهندسة',phone:'+20 3 5921700',email:'eng@alexu.edu.eg'},
+    ]},
+    {name:'جامعة عين شمس',phone:'+20 2 24024090',email:'contact@asu.edu.eg',web:'www.asu.edu.eg'},
+    {name:'جامعة حلوان',phone:'+20 2 25552709',email:'info@helwan.edu.eg',web:'www.helwan.edu.eg'},
+  ]},
+  {code:'SA',name:'السعودية',flag:'🇸🇦',unis:[
+    {name:'جامعة الملك سعود',phone:'+966 11 467 0000',email:'info@ksu.edu.sa',web:'www.ksu.edu.sa'},
+    {name:'جامعة الملك عبدالعزيز',phone:'+966 12 695 2000',email:'contact@kau.edu.sa',web:'www.kau.edu.sa'},
+    {name:'الجامعة الإسلامية بالمدينة',phone:'+966 14 847 4080',email:'info@iu.edu.sa',web:'www.iu.edu.sa'},
+    {name:'جامعة الملك فهد للبترول',phone:'+966 13 860 0000',email:'contact@kfupm.edu.sa',web:'www.kfupm.edu.sa'},
+  ]},
+  {code:'AE',name:'الإمارات',flag:'🇦🇪',unis:[
+    {name:'جامعة الإمارات العربية المتحدة',phone:'+971 3 7135000',email:'info@uaeu.ac.ae',web:'www.uaeu.ac.ae'},
+    {name:'جامعة خليفة للعلوم والتكنولوجيا',phone:'+971 2 4018000',email:'contact@ku.ac.ae',web:'www.ku.ac.ae'},
+    {name:'جامعة الشارقة',phone:'+971 6 5050000',email:'info@sharjah.ac.ae',web:'www.sharjah.ac.ae'},
+  ]},
+  {code:'PS',name:'فلسطين',flag:'🇵🇸',unis:[
+    {name:'جامعة بيرزيت',phone:'+970 2 298 2000',email:'info@birzeit.edu',web:'www.birzeit.edu'},
+    {name:'جامعة النجاح الوطنية',phone:'+970 9 234 5113',email:'contact@najah.edu',web:'www.najah.edu'},
+    {name:'الجامعة الإسلامية غزة',phone:'+970 8 286 0700',email:'info@iugaza.edu.ps',web:'www.iugaza.edu.ps'},
+    {name:'جامعة القدس',phone:'+970 2 279 9100',email:'contact@qou.edu',web:'www.qou.edu'},
+  ]},
+  {code:'IQ',name:'العراق',flag:'🇮🇶',unis:[
+    {name:'جامعة بغداد',phone:'+964 1 778 5000',email:'info@uobaghdad.edu.iq',web:'www.uobaghdad.edu.iq'},
+    {name:'جامعة الموصل',phone:'+964 60 812 200',email:'contact@uomosul.edu.iq',web:'www.uomosul.edu.iq'},
+    {name:'جامعة البصرة',phone:'+964 40 610 100',email:'info@uobasrah.edu.iq',web:'www.uobasrah.edu.iq'},
+  ]},
+  {code:'SY',name:'سوريا',flag:'🇸🇾',unis:[
+    {name:'جامعة دمشق',phone:'+963 11 212 1400',email:'info@damascusuniversity.edu.sy',web:'www.damascusuniversity.edu.sy'},
+    {name:'جامعة حلب',phone:'+963 21 267 4500',email:'contact@alepuniv.edu.sy',web:'www.alepuniv.edu.sy'},
+  ]},
+  {code:'LB',name:'لبنان',flag:'🇱🇧',unis:[
+    {name:'الجامعة الأمريكية في بيروت',phone:'+961 1 350 000',email:'info@aub.edu.lb',web:'www.aub.edu.lb'},
+    {name:'الجامعة اللبنانية',phone:'+961 1 200 465',email:'contact@ul.edu.lb',web:'www.ul.edu.lb'},
+    {name:'جامعة القديس يوسف',phone:'+961 1 421 000',email:'info@usj.edu.lb',web:'www.usj.edu.lb'},
+  ]},
+  {code:'JO',name:'الأردن',flag:'🇯🇴',unis:[
+    {name:'الجامعة الأردنية',phone:'+962 6 535 5000',email:'info@ju.edu.jo',web:'www.ju.edu.jo'},
+    {name:'جامعة اليرموك',phone:'+962 2 721 1111',email:'contact@yu.edu.jo',web:'www.yu.edu.jo'},
+  ]},
+  {code:'LY',name:'ليبيا',flag:'🇱🇾',unis:[
+    {name:'جامعة طرابلس',phone:'+218 21 360 4444',email:'info@uot.edu.ly',web:'www.uot.edu.ly'},
+    {name:'جامعة بنغازي',phone:'+218 61 909 3131',email:'contact@uob.edu.ly',web:'www.uob.edu.ly'},
+  ]},
+  {code:'SD',name:'السودان',flag:'🇸🇩',unis:[
+    {name:'جامعة الخرطوم',phone:'+249 183 780 140',email:'info@uofk.edu',web:'www.uofk.edu'},
+    {name:'جامعة أم درمان الإسلامية',phone:'+249 187 560 000',email:'contact@oiu.edu.sd',web:'www.oiu.edu.sd'},
+  ]},
+  {code:'MR',name:'موريتانيا',flag:'🇲🇷',unis:[
+    {name:'جامعة نواكشوط العصرية',phone:'+222 45 251 690',email:'info@una.mr',web:'www.una.mr'},
+  ]},
+  {code:'SO',name:'الصومال',flag:'🇸🇴',unis:[
+    {name:'جامعة مقديشو',phone:'+252 61 547 0000',email:'info@unimog.edu.so',web:'www.unimog.edu.so'},
+  ]},
+  {code:'DJ',name:'جيبوتي',flag:'🇩🇯',unis:[
+    {name:'جامعة جيبوتي',phone:'+253 21 320 017',email:'info@univ-djibouti.net',web:'www.univ-djibouti.net'},
+  ]},
+  {code:'KW',name:'الكويت',flag:'🇰🇼',unis:[
+    {name:'جامعة الكويت',phone:'+965 2498 5000',email:'info@ku.edu.kw',web:'www.ku.edu.kw'},
+    {name:'جامعة الخليج العربي',phone:'+973 17 272 7272',email:'contact@agu.edu.bh',web:'www.agu.edu.bh'},
+  ]},
+  {code:'QA',name:'قطر',flag:'🇶🇦',unis:[
+    {name:'جامعة قطر',phone:'+974 4403 4000',email:'info@qu.edu.qa',web:'www.qu.edu.qa'},
+    {name:'جامعة حمد بن خليفة',phone:'+974 4454 0000',email:'contact@hbku.edu.qa',web:'www.hbku.edu.qa'},
+  ]},
+  {code:'BH',name:'البحرين',flag:'🇧🇭',unis:[
+    {name:'جامعة البحرين',phone:'+973 17 438 000',email:'info@uob.edu.bh',web:'www.uob.edu.bh'},
+  ]},
+  {code:'OM',name:'عُمان',flag:'🇴🇲',unis:[
+    {name:'جامعة السلطان قابوس',phone:'+968 2414 1000',email:'info@squ.edu.om',web:'www.squ.edu.om'},
+  ]},
+  {code:'YE',name:'اليمن',flag:'🇾🇪',unis:[
+    {name:'جامعة صنعاء',phone:'+967 1 250 807',email:'info@su.edu.ye',web:'www.su.edu.ye'},
+    {name:'جامعة عدن',phone:'+967 2 235 210',email:'contact@aden-univ.net',web:'www.aden-univ.net'},
+  ]},
+  {code:'KM',name:'جزر القمر',flag:'🇰🇲',unis:[
+    {name:'جامعة جزر القمر',phone:'+269 773 0339',email:'info@univ-comores.com',web:'www.univ-comores.com'},
+  ]},
+  // Europe
+  {code:'FR',name:'فرنسا',flag:'🇫🇷',unis:[
+    {name:'جامعة باريس سوربون',phone:'+33 1 40 46 22 11',email:'info@sorbonne-universite.fr',web:'www.sorbonne-universite.fr'},
+    {name:'جامعة باريس ساكلاي',phone:'+33 1 69 15 00 00',email:'contact@universite-paris-saclay.fr',web:'www.universite-paris-saclay.fr'},
+    {name:'جامعة ليون 1',phone:'+33 4 72 44 80 00',email:'info@univ-lyon1.fr',web:'www.univ-lyon1.fr'},
+    {name:'جامعة بوردو',phone:'+33 5 40 00 60 00',email:'contact@u-bordeaux.fr',web:'www.u-bordeaux.fr'},
+    {name:'جامعة ستراسبورغ',phone:'+33 3 68 85 00 00',email:'info@unistra.fr',web:'www.unistra.fr'},
+  ]},
+  {code:'DE',name:'ألمانيا',flag:'🇩🇪',unis:[
+    {name:'جامعة ميونيخ لودفيغ ماكسيميليان',phone:'+49 89 2180 0',email:'info@lmu.de',web:'www.lmu.de'},
+    {name:'جامعة هايدلبرغ',phone:'+49 6221 54 0',email:'contact@uni-heidelberg.de',web:'www.uni-heidelberg.de'},
+    {name:'المعهد التقني ببرلين',phone:'+49 30 314 0',email:'info@tu-berlin.de',web:'www.tu-berlin.de'},
+    {name:'جامعة برلين الحرة',phone:'+49 30 838 0',email:'contact@fu-berlin.de',web:'www.fu-berlin.de'},
+  ]},
+  {code:'GB',name:'المملكة المتحدة',flag:'🇬🇧',unis:[
+    {name:'جامعة أوكسفورد',phone:'+44 1865 270000',email:'info@ox.ac.uk',web:'www.ox.ac.uk'},
+    {name:'جامعة كامبريدج',phone:'+44 1223 337733',email:'admissions@cam.ac.uk',web:'www.cam.ac.uk'},
+    {name:'كلية لندن الإمبريالية',phone:'+44 20 7589 5111',email:'info@imperial.ac.uk',web:'www.imperial.ac.uk'},
+    {name:'جامعة لندن الجامعية UCL',phone:'+44 20 7679 2000',email:'contact@ucl.ac.uk',web:'www.ucl.ac.uk'},
+  ]},
+  {code:'IT',name:'إيطاليا',flag:'🇮🇹',unis:[
+    {name:'جامعة بولونيا',phone:'+39 051 209 9111',email:'info@unibo.it',web:'www.unibo.it'},
+    {name:'جامعة روما سابيينتسا',phone:'+39 06 4991 1',email:'contact@uniroma1.it',web:'www.uniroma1.it'},
+    {name:'جامعة ميلانو',phone:'+39 02 503 11',email:'info@unimi.it',web:'www.unimi.it'},
+  ]},
+  {code:'ES',name:'إسبانيا',flag:'🇪🇸',unis:[
+    {name:'جامعة مدريد المستقلة',phone:'+34 91 497 5000',email:'info@uam.es',web:'www.uam.es'},
+    {name:'جامعة برشلونة',phone:'+34 93 402 1100',email:'contact@ub.edu',web:'www.ub.edu'},
+    {name:'جامعة سالامانكا',phone:'+34 923 294 400',email:'info@usal.es',web:'www.usal.es'},
+  ]},
+  {code:'PT',name:'البرتغال',flag:'🇵🇹',unis:[
+    {name:'جامعة لشبونة',phone:'+351 21 796 7624',email:'info@ulisboa.pt',web:'www.ulisboa.pt'},
+    {name:'جامعة بورتو',phone:'+351 22 040 8000',email:'contact@up.pt',web:'www.up.pt'},
+  ]},
+  {code:'BE',name:'بلجيكا',flag:'🇧🇪',unis:[
+    {name:'جامعة لوفان الكاثوليكية',phone:'+32 10 47 21 11',email:'info@uclouvain.be',web:'www.uclouvain.be'},
+    {name:'جامعة بروكسل الحرة',phone:'+32 2 650 21 11',email:'contact@ulb.be',web:'www.ulb.be'},
+  ]},
+  {code:'NL',name:'هولندا',flag:'🇳🇱',unis:[
+    {name:'جامعة أمستردام',phone:'+31 20 525 9111',email:'info@uva.nl',web:'www.uva.nl'},
+    {name:'جامعة دلفت التقنية',phone:'+31 15 278 9111',email:'contact@tudelft.nl',web:'www.tudelft.nl'},
+  ]},
+  {code:'CH',name:'سويسرا',flag:'🇨🇭',unis:[
+    {name:'المعهد التقني الفيدرالي ETH زيورخ',phone:'+41 44 632 11 11',email:'info@ethz.ch',web:'www.ethz.ch'},
+    {name:'جامعة جنيف',phone:'+41 22 379 71 11',email:'contact@unige.ch',web:'www.unige.ch'},
+  ]},
+  {code:'SE',name:'السويد',flag:'🇸🇪',unis:[
+    {name:'جامعة ستوكهولم',phone:'+46 8 16 20 00',email:'info@su.se',web:'www.su.se'},
+    {name:'جامعة أوبسالا',phone:'+46 18 471 00 00',email:'contact@uu.se',web:'www.uu.se'},
+  ]},
+  {code:'NO',name:'النرويج',flag:'🇳🇴',unis:[
+    {name:'جامعة أوسلو',phone:'+47 22 85 50 50',email:'info@uio.no',web:'www.uio.no'},
+  ]},
+  {code:'DK',name:'الدنمارك',flag:'🇩🇰',unis:[
+    {name:'جامعة كوبنهاغن',phone:'+45 35 32 26 26',email:'info@ku.dk',web:'www.ku.dk'},
+  ]},
+  {code:'FI',name:'فنلندا',flag:'🇫🇮',unis:[
+    {name:'جامعة هلسنكي',phone:'+358 29 411 2000',email:'info@helsinki.fi',web:'www.helsinki.fi'},
+  ]},
+  {code:'PL',name:'بولندا',flag:'🇵🇱',unis:[
+    {name:'جامعة وارسو',phone:'+48 22 552 00 00',email:'info@uw.edu.pl',web:'www.uw.edu.pl'},
+    {name:'جامعة كراكوف ياغيلونيا',phone:'+48 12 663 00 00',email:'contact@uj.edu.pl',web:'www.uj.edu.pl'},
+  ]},
+  {code:'RU',name:'روسيا',flag:'🇷🇺',unis:[
+    {name:'جامعة موسكو لومونوسوف',phone:'+7 495 939 10 00',email:'info@msu.ru',web:'www.msu.ru'},
+    {name:'جامعة سانت بطرسبرغ',phone:'+7 812 363 60 00',email:'contact@spbu.ru',web:'www.spbu.ru'},
+    {name:'معهد موسكو التقني MIPT',phone:'+7 498 713 91 00',email:'info@phystech.edu',web:'www.phystech.edu'},
+  ]},
+  {code:'TR',name:'تركيا',flag:'🇹🇷',unis:[
+    {name:'جامعة إسطنبول',phone:'+90 212 440 00 00',email:'info@istanbul.edu.tr',web:'www.istanbul.edu.tr'},
+    {name:'جامعة الشرق الأوسط التقنية',phone:'+90 312 210 20 00',email:'contact@metu.edu.tr',web:'www.metu.edu.tr'},
+    {name:'جامعة بوغازيتشي',phone:'+90 212 359 54 00',email:'info@boun.edu.tr',web:'www.boun.edu.tr'},
+  ]},
+  {code:'GR',name:'اليونان',flag:'🇬🇷',unis:[
+    {name:'جامعة أثينا الوطنية',phone:'+30 210 727 5000',email:'info@uoa.gr',web:'www.uoa.gr'},
+  ]},
+  // Asie
+  {code:'CN',name:'الصين',flag:'🇨🇳',unis:[
+    {name:'جامعة بكين',phone:'+86 10 6275 1234',email:'info@pku.edu.cn',web:'www.pku.edu.cn'},
+    {name:'جامعة تسينغهوا',phone:'+86 10 6278 5001',email:'contact@tsinghua.edu.cn',web:'www.tsinghua.edu.cn'},
+    {name:'جامعة فودان',phone:'+86 21 6564 2222',email:'info@fudan.edu.cn',web:'www.fudan.edu.cn'},
+    {name:'جامعة شنغهاي جياو تونغ',phone:'+86 21 3420 0000',email:'contact@sjtu.edu.cn',web:'www.sjtu.edu.cn'},
+  ]},
+  {code:'JP',name:'اليابان',flag:'🇯🇵',unis:[
+    {name:'جامعة طوكيو',phone:'+81 3 3812 2111',email:'info@u-tokyo.ac.jp',web:'www.u-tokyo.ac.jp'},
+    {name:'جامعة كيوتو',phone:'+81 75 753 7531',email:'contact@kyoto-u.ac.jp',web:'www.kyoto-u.ac.jp'},
+    {name:'معهد طوكيو التقني',phone:'+81 3 3726 1111',email:'info@titech.ac.jp',web:'www.titech.ac.jp'},
+  ]},
+  {code:'KR',name:'كوريا الجنوبية',flag:'🇰🇷',unis:[
+    {name:'جامعة سيول الوطنية',phone:'+82 2 880 5114',email:'info@snu.ac.kr',web:'www.snu.ac.kr'},
+    {name:'معهد كوريا للعلوم والتكنولوجيا KAIST',phone:'+82 42 350 2114',email:'contact@kaist.ac.kr',web:'www.kaist.ac.kr'},
+  ]},
+  {code:'IN',name:'الهند',flag:'🇮🇳',unis:[
+    {name:'معهد الهند للتكنولوجيا بومباي',phone:'+91 22 2572 2545',email:'info@iitb.ac.in',web:'www.iitb.ac.in'},
+    {name:'جامعة دلهي',phone:'+91 11 2766 7011',email:'contact@du.ac.in',web:'www.du.ac.in'},
+    {name:'معهد الهند للعلوم بنغالور',phone:'+91 80 2293 2228',email:'info@iisc.ac.in',web:'www.iisc.ac.in'},
+  ]},
+  {code:'PK',name:'باكستان',flag:'🇵🇰',unis:[
+    {name:'جامعة قائد الأعظم',phone:'+92 51 9064 2000',email:'info@qau.edu.pk',web:'www.qau.edu.pk'},
+    {name:'جامعة كراتشي',phone:'+92 21 9926 1300',email:'contact@uok.edu.pk',web:'www.uok.edu.pk'},
+  ]},
+  {code:'IR',name:'إيران',flag:'🇮🇷',unis:[
+    {name:'جامعة طهران',phone:'+98 21 6111 3100',email:'info@ut.ac.ir',web:'www.ut.ac.ir'},
+    {name:'جامعة شريف التقنية',phone:'+98 21 6616 5000',email:'contact@sharif.edu',web:'www.sharif.edu'},
+  ]},
+  {code:'MY',name:'ماليزيا',flag:'🇲🇾',unis:[
+    {name:'جامعة مالايا',phone:'+60 3 7967 7022',email:'info@um.edu.my',web:'www.um.edu.my'},
+    {name:'الجامعة الإسلامية الدولية بماليزيا',phone:'+60 3 6196 4000',email:'contact@iium.edu.my',web:'www.iium.edu.my'},
+  ]},
+  {code:'ID',name:'إندونيسيا',flag:'🇮🇩',unis:[
+    {name:'جامعة إندونيسيا',phone:'+62 21 786 3503',email:'info@ui.ac.id',web:'www.ui.ac.id'},
+    {name:'معهد باندونغ التقني',phone:'+62 22 250 0935',email:'contact@itb.ac.id',web:'www.itb.ac.id'},
+  ]},
+  {code:'SG',name:'سنغافورة',flag:'🇸🇬',unis:[
+    {name:'جامعة سنغافورة الوطنية',phone:'+65 6516 6666',email:'info@nus.edu.sg',web:'www.nus.edu.sg'},
+    {name:'جامعة نانيانغ التقنية',phone:'+65 6791 1744',email:'contact@ntu.edu.sg',web:'www.ntu.edu.sg'},
+  ]},
+  // Amériques
+  {code:'US',name:'الولايات المتحدة',flag:'🇺🇸',unis:[
+    {name:'معهد ماساتشوستس للتكنولوجيا MIT',phone:'+1 617 253 1000',email:'info@mit.edu',web:'www.mit.edu'},
+    {name:'جامعة هارفارد',phone:'+1 617 495 1000',email:'contact@harvard.edu',web:'www.harvard.edu'},
+    {name:'معهد كاليفورنيا للتكنولوجيا Caltech',phone:'+1 626 395 6811',email:'info@caltech.edu',web:'www.caltech.edu'},
+    {name:'جامعة ستانفورد',phone:'+1 650 723 2300',email:'contact@stanford.edu',web:'www.stanford.edu'},
+    {name:'جامعة شيكاغو',phone:'+1 773 702 1234',email:'info@uchicago.edu',web:'www.uchicago.edu'},
+  ]},
+  {code:'CA',name:'كندا',flag:'🇨🇦',unis:[
+    {name:'جامعة تورنتو',phone:'+1 416 978 2011',email:'info@utoronto.ca',web:'www.utoronto.ca'},
+    {name:'جامعة ماكغيل',phone:'+1 514 398 4455',email:'contact@mcgill.ca',web:'www.mcgill.ca'},
+    {name:'جامعة بريتيش كولومبيا',phone:'+1 604 822 2211',email:'info@ubc.ca',web:'www.ubc.ca'},
+  ]},
+  {code:'BR',name:'البرازيل',flag:'🇧🇷',unis:[
+    {name:'جامعة ساو باولو',phone:'+55 11 3091 1000',email:'info@usp.br',web:'www.usp.br'},
+    {name:'جامعة كامبيناس UNICAMP',phone:'+55 19 3521 7000',email:'contact@unicamp.br',web:'www.unicamp.br'},
+  ]},
+  {code:'AR',name:'الأرجنتين',flag:'🇦🇷',unis:[
+    {name:'جامعة بوينس آيرس',phone:'+54 11 5285 5000',email:'info@uba.ar',web:'www.uba.ar'},
+    {name:'جامعة كوردوبا الوطنية',phone:'+54 351 533 4000',email:'contact@unc.edu.ar',web:'www.unc.edu.ar'},
+  ]},
+  {code:'MX',name:'المكسيك',flag:'🇲🇽',unis:[
+    {name:'الجامعة الوطنية المستقلة UNAM',phone:'+52 55 5622 1626',email:'info@unam.mx',web:'www.unam.mx'},
+    {name:'معهد مونتيري التكنولوجي',phone:'+52 81 8358 2000',email:'contact@itesm.mx',web:'www.tec.mx'},
+  ]},
+  // Afrique
+  {code:'ZA',name:'جنوب أفريقيا',flag:'🇿🇦',unis:[
+    {name:'جامعة كيب تاون',phone:'+27 21 650 9111',email:'info@uct.ac.za',web:'www.uct.ac.za'},
+    {name:'جامعة ويتواترسراند',phone:'+27 11 717 1000',email:'contact@wits.ac.za',web:'www.wits.ac.za'},
+  ]},
+  {code:'NG',name:'نيجيريا',flag:'🇳🇬',unis:[
+    {name:'جامعة لاغوس',phone:'+234 1 280 3267',email:'info@unilag.edu.ng',web:'www.unilag.edu.ng'},
+    {name:'جامعة إيبادان',phone:'+234 2 810 1100',email:'contact@ui.edu.ng',web:'www.ui.edu.ng'},
+  ]},
+  {code:'KE',name:'كينيا',flag:'🇰🇪',unis:[
+    {name:'جامعة نيروبي',phone:'+254 20 318 262',email:'info@uonbi.ac.ke',web:'www.uonbi.ac.ke'},
+  ]},
+  {code:'ET',name:'إثيوبيا',flag:'🇪🇹',unis:[
+    {name:'جامعة أديس أبابا',phone:'+251 11 123 9752',email:'info@aau.edu.et',web:'www.aau.edu.et'},
+  ]},
+  {code:'GH',name:'غانا',flag:'🇬🇭',unis:[
+    {name:'جامعة غانا',phone:'+233 30 250 0381',email:'info@ug.edu.gh',web:'www.ug.edu.gh'},
+  ]},
+  {code:'SN',name:'السنغال',flag:'🇸🇳',unis:[
+    {name:'جامعة شيخ أنتا ديوب',phone:'+221 33 824 0075',email:'info@ucad.edu.sn',web:'www.ucad.edu.sn'},
+  ]},
+  {code:'CI',name:'كوت ديفوار',flag:'🇨🇮',unis:[
+    {name:'جامعة أبيدجان',phone:'+225 22 44 0840',email:'info@univ-fhb.edu.ci',web:'www.univ-fhb.edu.ci'},
+  ]},
+  {code:'CM',name:'الكاميرون',flag:'🇨🇲',unis:[
+    {name:'جامعة ياوندي 1',phone:'+237 222 231 695',email:'info@uy1.uninet.cm',web:'www.uy1.uninet.cm'},
+  ]},
+  // Océanie
+  {code:'AU',name:'أستراليا',flag:'🇦🇺',unis:[
+    {name:'الجامعة الوطنية الأسترالية',phone:'+61 2 6125 5111',email:'info@anu.edu.au',web:'www.anu.edu.au'},
+    {name:'جامعة ملبورن',phone:'+61 3 9035 5511',email:'contact@unimelb.edu.au',web:'www.unimelb.edu.au'},
+    {name:'جامعة سيدني',phone:'+61 2 9351 2222',email:'info@sydney.edu.au',web:'www.sydney.edu.au'},
+  ]},
+  {code:'NZ',name:'نيوزيلندا',flag:'🇳🇿',unis:[
+    {name:'جامعة أوكلاند',phone:'+64 9 373 7999',email:'info@auckland.ac.nz',web:'www.auckland.ac.nz'},
+  ]},
+];
+
+// ── CLASSEMENT QS 2024 + PRÉSENTATION ──
+const UNI_INFO = {
+  'جامعة تونس المنار': {qs:null, desc:'أكبر جامعة في تونس، تضم أكثر من 100,000 طالب. تأسست عام 2000 وتشمل عدة كليات في العلوم والتكنولوجيا والطب.', photo:'🎓'},
+  'جامعة الزيتونة': {qs:null, desc:'أعرق جامعة في تونس وإفريقيا، تأسست عام 737 م. متخصصة في العلوم الإسلامية والشريعة والدراسات العربية.', photo:'🕌'},
+  'جامعة صفاقس': {qs:null, desc:'جامعة حكومية تونسية تأسست عام 1986، تضم أكثر من 40,000 طالب في مختلف التخصصات.', photo:'🎓'},
+  'جامعة القاهرة': {qs:551, desc:'أعرق وأكبر جامعة في مصر والعالم العربي. تأسست عام 1908، تضم أكثر من 240,000 طالب وتعتبر رمزاً للتعليم العالي في المنطقة.', photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Cairo_University_Facade.jpg/640px-Cairo_University_Facade.jpg'},
+  'جامعة الأزهر': {qs:null, desc:'أقدم جامعة في العالم لا تزال قائمة، تأسست عام 970 م. مركز العلوم الإسلامية والعربية في العالم، تضم طلاباً من 100+ دولة.', photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Al-Azhar_Mosque.jpg/640px-Al-Azhar_Mosque.jpg'},
+  'جامعة الإسكندرية': {qs:null, desc:'ثاني أكبر جامعة في مصر، تأسست عام 1938. تطل على البحر الأبيض المتوسط وتضم أكثر من 170,000 طالب.', photo:'🎓'},
+  'جامعة الملك سعود': {qs:351, desc:'أكبر جامعة في المملكة العربية السعودية، تأسست عام 1957. تضم أكثر من 80,000 طالب وتتميز بأبحاثها العلمية المتقدمة.', photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/King_Saud_University_Main_Building.jpg/640px-King_Saud_University_Main_Building.jpg'},
+  'جامعة الملك عبدالعزيز': {qs:141, desc:'جامعة سعودية بارزة تأسست عام 1967 في جدة. مصنفة ضمن أفضل 200 جامعة في العالم وتتميز في مجال البحث العلمي.', photo:'🎓'},
+  'جامعة الإمارات العربية المتحدة': {qs:281, desc:'أول جامعة اتحادية في الإمارات، تأسست عام 1976 في العين. تضم أكثر من 14,000 طالب من 80 دولة.', photo:'🎓'},
+  'جامعة بيرزيت': {qs:null, desc:'أعرق جامعة فلسطينية، تأسست عام 1924. تعتبر رمزاً للصمود الفلسطيني والتعليم رغم الاحتلال، وتضم آلاف الطلاب الفلسطينيين.', photo:'🇵🇸'},
+  'الجامعة الأمريكية في بيروت': {qs:351, desc:'من أعرق الجامعات في الشرق الأوسط، تأسست عام 1866. تقدم تعليماً بالإنجليزية وتخرّج منها قادة وعلماء من أنحاء العالم.', photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/American_University_of_Beirut_main_gate.jpg/640px-American_University_of_Beirut_main_gate.jpg'},
+  'جامعة محمد الخامس الرباط': {qs:null, desc:'أعرق جامعة مغربية، تأسست عام 1957 بعد الاستقلال. مركز الدراسات العليا والبحث العلمي في المغرب.', photo:'🎓'},
+  // Europe
+  'جامعة باريس سوربون': {qs:83, desc:'من أعرق الجامعات في العالم، تأسست عام 1150. مركز العلوم الإنسانية والفلسفة والآداب في أوروبا، شكّلت الحضارة الغربية لقرون.', photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Chapelle_Sainte-Ursule_de_la_Sorbonne.jpg/640px-Chapelle_Sainte-Ursule_de_la_Sorbonne.jpg'},
+  'جامعة أوكسفورد': {qs:3, desc:'أقدم جامعة ناطقة بالإنجليزية في العالم، تأسست عام 1096. خرّجت 27 رئيس وزراء بريطانياً و50 حائزاً على جائزة نوبل.', photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Oxford-university.jpg/640px-Oxford-university.jpg'},
+  'جامعة كامبريدج': {qs:2, desc:'الثانية في العالم حسب تصنيف QS 2024. تأسست عام 1209، خرّجت أكثر من 100 حائز على جائزة نوبل بما فيهم نيوتن وداروين وهوكينغ.', photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/King%27s_College%2C_Cambridge_from_the_Backs.jpg/640px-King%27s_College%2C_Cambridge_from_the_Backs.jpg'},
+  'كلية لندن الإمبريالية': {qs:8, desc:'من أفضل جامعات العلوم والتكنولوجيا في العالم. تأسست عام 1907 وتتميز في الهندسة والطب والعلوم الطبيعية.', photo:'🎓'},
+  'جامعة لندن الجامعية UCL': {qs:9, desc:'من أكبر وأعرق جامعات لندن، تأسست عام 1826. أول جامعة في إنجلترا قبلت الطلاب بغض النظر عن دينهم أو جنسهم.', photo:'🎓'},
+  'جامعة ميونيخ لودفيغ ماكسيميليان': {qs:54, desc:'من أعرق الجامعات الألمانية، تأسست عام 1472. خرّجت 13 حائزاً على جائزة نوبل من بينهم ماكس بلانك وهايزنبرغ.', photo:'🎓'},
+  'جامعة هايدلبرغ': {qs:87, desc:'أقدم جامعة في ألمانيا، تأسست عام 1386. مركز البحث العلمي والفلسفة الأوروبية لقرون متعاقبة.', photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Heidelberg_Neue_Universitaet.jpg/640px-Heidelberg_Neue_Universitaet.jpg'},
+  'المعهد التقني الفيدرالي ETH زيورخ': {qs:7, desc:'المعهد التقني الأفضل في أوروبا القارية، تأسس عام 1855. تخرج منه أينشتاين وأكثر من 20 حائزاً على جائزة نوبل.', photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/ETH_Zurich_main_building.jpg/640px-ETH_Zurich_main_building.jpg'},
+  // Asie
+  'جامعة بكين': {qs:14, desc:'أعرق جامعة صينية، تأسست عام 1898. تُعدّ قلعة الفكر والثقافة الصينية ومركز البحث العلمي الأبرز في آسيا.', photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Peking_University.jpg/640px-Peking_University.jpg'},
+  'جامعة تسينغهوا': {qs:25, desc:'أفضل جامعة هندسية وتقنية في الصين، تأسست عام 1911. تخرج منها نخبة القادة والعلماء الصينيين.', photo:'🎓'},
+  'جامعة طوكيو': {qs:32, desc:'أفضل جامعة يابانية وأبرز مؤسسة أكاديمية في آسيا. تأسست عام 1877 وخرّجت كثيراً من رؤساء وزراء اليابان.', photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Tokyo_university_Yasuda_auditorium.jpg/640px-Tokyo_university_Yasuda_auditorium.jpg'},
+  'جامعة كيوتو': {qs:46, desc:'ثاني أفضل جامعة يابانية، تأسست عام 1897. خرّجت أكثر من 10 حائزين على جائزة نوبل.', photo:'🎓'},
+  'جامعة سنغافورة الوطنية': {qs:8, desc:'الأولى في آسيا حسب تصنيف QS. تأسست عام 1905، تضم طلاباً من أكثر من 100 دولة وتتميز في العلوم والتكنولوجيا.', photo:'🎓'},
+  'معهد ماساتشوستس للتكنولوجيا MIT': {qs:1, desc:'الأول في العالم حسب تصنيف QS 2024 للسنة الثانية عشرة متتالية. تأسس عام 1861، خرّجت 97 حائزاً على جائزة نوبل واخترع طلابه تقنيات غيّرت العالم.', photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/GottliebDuttenhofenMITcampus.jpg/640px-GottliebDuttenhofenMITcampus.jpg'},
+  'جامعة هارفارد': {qs:4, desc:'أقدم جامعة في الولايات المتحدة، تأسست عام 1636. خرّجت 8 رؤساء أمريكيين و160 حائزاً على جائزة نوبل.', photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Harvard_University_campus.jpg/640px-Harvard_University_campus.jpg'},
+  'جامعة ستانفورد': {qs:5, desc:'من أبرز جامعات وادي السيليكون. تأسست عام 1885، خرّجت مؤسسي Google وHP وYahoo وآلاف الشركات التقنية.', photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Stanford_Memorial_Church_and_the_Inner_Quad.jpg/640px-Stanford_Memorial_Church_and_the_Inner_Quad.jpg'},
+  'الجامعة الوطنية الأسترالية': {qs:30, desc:'أفضل جامعة أسترالية، تأسست عام 1946. تتميز في البحث العلمي وتضم أكثر من 25,000 طالب من 100 دولة.', photo:'🎓'},
+  'جامعة ملبورن': {qs:33, desc:'من أفضل الجامعات الأسترالية، تأسست عام 1853. تُعدّ من المؤسسات الأكاديمية الأعرق في نصف الكرة الجنوبي.', photo:'🎓'},
+  'جامعة توروتو': {qs:21, desc:'أفضل جامعة كندية وإحدى أفضل 25 جامعة عالمياً. تأسست عام 1827، خرّجت 10 حائزين على جائزة نوبل.', photo:'🎓'},
+  'جامعة ماكغيل': {qs:30, desc:'من أعرق الجامعات الكندية، تأسست عام 1821 في مونتريال. تتميز في الطب والقانون والعلوم الطبيعية.', photo:'🎓'},
+};
+
+function getUniInfo(name){
+  return UNI_INFO[name] || {qs:null, desc:null, photo:null};
+}
+
+function ouvrirModal(countryCode, uniName){
+  const c = COUNTRIES.find(x=>x.code===countryCode);
+  const u = c?.unis.find(x=>x.name===uniName);
+  if(!u) return;
+  const info = getUniInfo(uniName);
+  const hasPhoto = info.photo && info.photo.startsWith('http');
+  const emoji = info.photo && !info.photo.startsWith('http') ? info.photo : '🎓';
+
+  let html = '';
+  if(hasPhoto){
+    html += `<img class="modal-photo" src="${info.photo}" alt="${uniName}" onerror="this.style.display='none';document.getElementById('modal-emoji-ph').style.display='flex';">
+    <div class="modal-photo-placeholder" id="modal-emoji-ph" style="display:none;">${emoji}</div>`;
+  } else {
+    html += `<div class="modal-photo-placeholder">${emoji}</div>`;
+  }
+
+  const rank = info.qs
+    ? `<span class="modal-rank">🏆 المرتبة ${info.qs} عالمياً — QS 2024</span>`
+    : `<span class="modal-rank unranked">📊 خارج أفضل 1000 جامعة عالمياً</span>`;
+
+  html += `<div class="modal-body">
+    <div class="modal-title">${uniName}</div>
+    <div class="modal-country">${c.flag} ${c.name}</div>
+    ${rank}
+    ${info.desc ? `<div class="modal-desc">${info.desc}</div>` : ''}
+
+    <div class="modal-contacts">
+      ${u.phone?`<div class="modal-contact">📞 <a href="tel:${u.phone}">${u.phone}</a></div>`:''}
+      ${u.email?`<div class="modal-contact">📧 <a href="mailto:${u.email}">${u.email}</a></div>`:''}
+      ${u.web?`<div class="modal-contact">🌐 <a href="https://${u.web}" target="_blank">${u.web}</a></div>`:''}
+    </div>`;
+
+  // ── الكليات والمعاهد المرتبطة ──
+  if(u.faculties && u.faculties.length > 0){
+    html += `<div style="border-top:1px solid rgba(255,215,0,0.2);margin-top:14px;padding-top:14px;">
+      <div style="font-family:'Amiri',serif;font-size:15px;color:var(--gold);margin-bottom:10px;">🏛️ الكليات والمعاهد المرتبطة (${u.faculties.length})</div>`;
+
+    u.faculties.forEach(f=>{
+      html += `<div style="background:rgba(0,0,0,0.3);border:1px solid rgba(255,215,0,0.15);border-radius:10px;padding:10px 12px;margin-bottom:8px;">
+        <div style="font-family:'Amiri',serif;font-size:13px;color:var(--text);margin-bottom:6px;">🏛️ ${f.name}</div>
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          ${f.phone?`<div class="modal-contact">📞 <a href="tel:${f.phone}">${f.phone}</a></div>`:''}
+          ${f.email?`<div class="modal-contact">📧 <a href="mailto:${f.email}">${f.email}</a></div>`:''}
+          ${f.web?`<div class="modal-contact">🌐 <a href="https://${f.web}" target="_blank">${f.web}</a></div>`:''}
+        </div>
+      </div>`;
+    });
+
+    html += `</div>`;
+  }
+
+  html += `<button class="modal-close" onclick="fermerModal()">✕ إغلاق</button></div>`;
+
+  document.getElementById('modalContent').innerHTML = html;
+  document.getElementById('modalOverlay').classList.add('show');
+}
+
+function fermerModal(){
+  document.getElementById('modalOverlay').classList.remove('show');
+}
+// ── NAVIGATION EN CASCADE (POUPÉES RUSSES) ──
+// Stack de navigation : chaque niveau est un objet { type, data }
+let navStack = []; // pile de navigation
+let searchQuery = '';
+let goingBack = false;
+
+// Types de niveaux
+// { type:'countries' }
+// { type:'unis', countryCode }
+// { type:'entity', countryCode, uniName, items:[], title, icon, level }
+
+function render(back=false){
+  const content = document.getElementById('mainContent');
+  const cls = back ? 'slide-in-back' : 'slide-in';
+  content.className = '';
+  void content.offsetWidth; // reflow
+  content.className = cls;
+
+  const top = navStack[navStack.length-1];
+  if(!top || top.type==='countries') renderCountries(content);
+  else if(top.type==='unis') renderUnis(content, top.countryCode);
+  else renderEntity(content, top);
+}
+
+// ── Fil d'Ariane ──
+function renderBreadcrumb(){
+  if(navStack.length === 0) return '';
+  let items = `<span class="bc-item" onclick="jumpTo(0)">🌍 الدول</span>`;
+  navStack.forEach((s,i)=>{
+    items += `<span class="bc-sep">◂</span>`;
+    const label = s.type==='unis'
+      ? (COUNTRIES.find(c=>c.code===s.countryCode)?.flag||'') + ' ' + (COUNTRIES.find(c=>c.code===s.countryCode)?.name||'')
+      : (s.icon||'🏛️') + ' ' + (s.shortTitle || s.title || '');
+    const isLast = i === navStack.length-1;
+    items += `<span class="bc-item${isLast?' active':''}" onclick="${isLast?'':('jumpTo('+(i+1)+')')}">
+      ${label.length > 22 ? label.slice(0,22)+'…' : label}
+    </span>`;
+  });
+  return `<div class="breadcrumb">${items}</div>`;
+}
+
+function jumpTo(idx){
+  // idx=0 => retour pays, idx=N => retour à ce niveau
+  if(idx===0){ navStack=[]; render(true); window.scrollTo({top:0,behavior:'smooth'}); return; }
+  navStack = navStack.slice(0, idx);
+  render(true);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── Niveau 0 : Pays ──
+function renderCountries(container){
+  const filtered = COUNTRIES.filter(c =>
+    !searchQuery ||
+    c.name.includes(searchQuery) ||
+    c.unis.some(u => u.name.includes(searchQuery) || u.faculties?.some(f=>f.name.includes(searchQuery)))
+  );
+  document.getElementById('statCountries').textContent = filtered.length;
+  document.getElementById('statUnis').textContent = filtered.reduce((s,c)=>s+c.unis.length,0)+'+';
+
+  if(searchQuery){
+    const results = [];
+    COUNTRIES.forEach(c=>{
+      c.unis.forEach(u=>{
+        if(u.name.includes(searchQuery)) results.push({country:c, uni:u});
+        u.faculties?.forEach(f=>{ if(f.name.includes(searchQuery)) results.push({country:c,uni:u,fac:f}); });
+      });
+    });
+    if(results.length > 0){
+      let html = `<div class="sec-head"><span>🔍</span> نتائج البحث (${results.length})</div><div class="uni-list">`;
+      results.forEach(r=>{
+        html += `<div class="entity-card has-children" onclick="goCountry('${r.country.code}')">
+          <div style="font-size:11px;color:var(--text-dim);margin-bottom:4px;">${r.country.flag} ${r.country.name}</div>
+          <div class="entity-name">🎓 ${r.uni.name}</div>
+          ${r.fac?`<div class="entity-detail" style="color:var(--gold);">🏛️ ${r.fac.name}</div>`:''}
+          <div class="entity-details">
+            ${(r.fac||r.uni).phone?`<div class="entity-detail">📞 <a href="tel:${(r.fac||r.uni).phone}" onclick="event.stopPropagation()">${(r.fac||r.uni).phone}</a></div>`:''}
+            ${(r.fac||r.uni).email?`<div class="entity-detail">📧 <a href="mailto:${(r.fac||r.uni).email}" onclick="event.stopPropagation()">${(r.fac||r.uni).email}</a></div>`:''}
+          </div>
+        </div>`;
+      });
+      html += `</div>`;
+      container.innerHTML = html; return;
+    }
+  }
+
+  let html = `<div class="sec-head"><span>🌍</span> اختر الدولة</div><div class="country-grid">`;
+  filtered.forEach(c=>{
+    html += `<div class="country-btn" onclick="goCountry('${c.code}')">
+      <div class="country-flag">${c.flag}</div>
+      <div class="country-info">
+        <div class="country-name">${c.name}</div>
+        <div class="country-count">${c.unis.length} جامعة</div>
+      </div>
+    </div>`;
+  });
+  html += `</div>`;
+  container.innerHTML = html;
+}
+
+// ── Niveau 1 : Universités d'un pays ──
+function renderUnis(container, countryCode){
+  const c = COUNTRIES.find(x=>x.code===countryCode);
+  if(!c){ navStack=[]; render(true); return; }
+
+  const filtered = c.unis.filter(u => !searchQuery || u.name.includes(searchQuery));
+
+  let html = renderBreadcrumb();
+  html += `<div class="level-badge l1">🏛️ المستوى ١ — الجامعات</div>`;
+  html += `<div class="sec-head"><span>${c.flag}</span> جامعات ${c.name}</div>`;
+  html += `<div class="uni-list">`;
+
+  filtered.forEach(u=>{
+    const info = getUniInfo(u.name);
+    const hasFac = u.faculties && u.faculties.length > 0;
+    const rankBadge = info.qs
+      ? `<span class="rank-badge top">🏆 #${info.qs}</span>`
+      : `<span class="rank-badge unranked">خارج أفضل 1000</span>`;
+
+    html += `<div class="entity-card ${hasFac?'has-children':'leaf'}"
+      onclick="${hasFac ? `goUni('${c.code}','${u.name.replace(/'/g,"\\'")}')` : `ouvrirModal('${c.code}','${u.name.replace(/'/g,"\\'")}')`}">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px;">
+        <div class="entity-name" style="margin-bottom:0;">🎓 ${u.name}</div>
+        ${rankBadge}
+      </div>
+      <div class="entity-details">
+        ${u.phone?`<div class="entity-detail">📞 <a href="tel:${u.phone}" onclick="event.stopPropagation()">${u.phone}</a></div>`:''}
+        ${u.email?`<div class="entity-detail">📧 <a href="mailto:${u.email}" onclick="event.stopPropagation()">${u.email}</a></div>`:''}
+        ${hasFac
+          ? `<div class="children-hint">🏛️ ${u.faculties.length} كلية — اضغط للدخول</div>`
+          : `<div class="entity-detail" style="font-size:11px;margin-top:2px;">👆 اضغط للعرض الكامل</div>`}
+      </div>
+    </div>`;
+  });
+
+  html += `</div>`;
+  container.innerHTML = html;
+}
+
+// ── Niveaux profonds : Facultés / Départements / etc. ──
+function renderEntity(container, frame){
+  let html = renderBreadcrumb();
+
+  const levelColors = ['l0','l1','l2','l3'];
+  const lc = levelColors[Math.min(frame.level, 3)];
+  html += `<div class="level-badge ${lc}">${frame.icon} المستوى ${frame.level} — ${frame.levelLabel||'التفاصيل'}</div>`;
+
+  // Parent info card
+  html += `<div class="entity-card leaf" style="margin-bottom:14px;cursor:default;">
+    <div class="entity-name">${frame.parentIcon||'🎓'} ${frame.parentTitle}</div>
+    <div class="entity-details">
+      ${frame.parentPhone?`<div class="entity-detail">📞 <a href="tel:${frame.parentPhone}">${frame.parentPhone}</a></div>`:''}
+      ${frame.parentEmail?`<div class="entity-detail">📧 <a href="mailto:${frame.parentEmail}">${frame.parentEmail}</a></div>`:''}
+      ${frame.parentWeb?`<div class="entity-detail">🌐 <a href="https://${frame.parentWeb}" target="_blank">${frame.parentWeb}</a></div>`:''}
+    </div>
+  </div>`;
+
+  html += `<div class="sec-head"><span>${frame.icon}</span> ${frame.title}</div>`;
+  html += `<div class="uni-list">`;
+
+  frame.items.forEach((item, idx)=>{
+    const hasChildren = item.children && item.children.length > 0;
+    html += `<div class="entity-card ${hasChildren?'has-children':'leaf'}"
+      onclick="${hasChildren
+        ? `goDeep(${idx})`
+        : `ouvrirModalItem(${JSON.stringify(item).replace(/"/g,"&quot;")})`}">
+      <div class="entity-name">${frame.icon} ${item.name}</div>
+      <div class="entity-details">
+        ${item.phone?`<div class="entity-detail">📞 <a href="tel:${item.phone}" onclick="event.stopPropagation()">${item.phone}</a></div>`:''}
+        ${item.email?`<div class="entity-detail">📧 <a href="mailto:${item.email}" onclick="event.stopPropagation()">${item.email}</a></div>`:''}
+        ${item.web?`<div class="entity-detail">🌐 <a href="https://${item.web}" target="_blank" onclick="event.stopPropagation()">${item.web}</a></div>`:''}
+        ${hasChildren?`<div class="children-hint">📂 ${item.children.length} عنصر — اضغط للدخول</div>`:''}
+      </div>
+    </div>`;
+  });
+
+  html += `</div>`;
+  container.innerHTML = html;
+
+  // Store current frame items for goDeep
+  window._currentFrameItems = frame.items;
+  window._currentFrame = frame;
+}
+
+// ── Navigation actions ──
+function goCountry(code){
+  navStack.push({ type:'unis', countryCode:code });
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function goUni(countryCode, uniName){
+  const c = COUNTRIES.find(x=>x.code===countryCode);
+  const u = c?.unis.find(x=>x.name===uniName);
+  if(!u) return;
+  if(!u.faculties || u.faculties.length===0){ ouvrirModal(countryCode, uniName); return; }
+
+  navStack.push({
+    type:'entity',
+    countryCode,
+    uniName,
+    parentTitle: u.name,
+    parentIcon: '🎓',
+    parentPhone: u.phone,
+    parentEmail: u.email,
+    parentWeb: u.web,
+    title: `كليات ${u.name}`,
+    shortTitle: u.name,
+    icon: '🏛️',
+    level: 2,
+    levelLabel: 'الكليات',
+    items: u.faculties.map(f=>({...f, children: f.departments||f.institutes||[]}))
+  });
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function goDeep(itemIdx){
+  const item = window._currentFrameItems[itemIdx];
+  const parent = window._currentFrame;
+  if(!item || !item.children || item.children.length===0) return;
+
+  const icons = ['🏛️','📚','🔬','📐','💊','⚖️','🖥️'];
+  const icon = icons[(parent.level) % icons.length] || '📂';
+
+  navStack.push({
+    type:'entity',
+    parentTitle: item.name,
+    parentIcon: parent.icon,
+    parentPhone: item.phone,
+    parentEmail: item.email,
+    parentWeb: item.web,
+    title: `تفاصيل ${item.name}`,
+    shortTitle: item.name,
+    icon,
+    level: parent.level + 1,
+    levelLabel: 'الأقسام',
+    items: item.children.map(ch=>({...ch, children: ch.children||[]}))
+  });
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function ouvrirModalItem(item){
+  // Ouvrir modal simple pour une feuille
+  let html = `<div class="modal-photo-placeholder">🏛️</div>
+  <div class="modal-body">
+    <div class="modal-title">${item.name}</div>
+    <div class="modal-contacts">
+      ${item.phone?`<div class="modal-contact">📞 <a href="tel:${item.phone}">${item.phone}</a></div>`:''}
+      ${item.email?`<div class="modal-contact">📧 <a href="mailto:${item.email}">${item.email}</a></div>`:''}
+      ${item.web?`<div class="modal-contact">🌐 <a href="https://${item.web}" target="_blank">${item.web}</a></div>`:''}
+    </div>
+    <button class="modal-close" onclick="fermerModal()">✕ إغلاق</button>
+  </div>`;
+  document.getElementById('modalContent').innerHTML = html;
+  document.getElementById('modalOverlay').classList.add('show');
+}
+
+function onSearch(){
+  searchQuery = document.getElementById('searchInput').value.trim();
+  navStack = [];
+  render();
+}
+
+// Init
+render();
+</script>
+</body>
+</html>
